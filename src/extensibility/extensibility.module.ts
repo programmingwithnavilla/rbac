@@ -13,6 +13,9 @@ import { RbacModule } from './rbac/rbac.module';
 import { ScopesModule } from './scopes/scopes.module';
 import { StrategiesModule } from './strategies/strategies.module';
 import { VersioningModule } from './versioning/versioning.module';
+import { ScopedCommandBusModule } from './scoped-command-bus/scoped-command-bus.module';
+import { WorkflowModule } from './workflow-engine/workflow.module';
+import { OutboxModule } from './transactional-outbox/outbox.module';
 
 @Module({
   imports: [
@@ -30,6 +33,9 @@ import { VersioningModule } from './versioning/versioning.module';
     VersioningModule,
     FeatureRegistrationModule,
     RequestContextModule,
+    ScopedCommandBusModule,
+    WorkflowModule.register(),
+    OutboxModule.register(),
   ],
 })
 export class ExtensibilityModule {}

@@ -2,7 +2,18 @@
 
 مجموعه‌ای از چالش‌های عملی توسعه‌پذیری در NestJS 11. هدف این تمرین‌ها این است که چرخه‌ی اضافه کردن قابلیت جدید، معمولاً به اضافه کردن یک پیاده‌سازی و ثبت آن در Composition Root محدود شود و نیاز به تغییر مکرر سرویس‌های اصلی نداشته باشیم (Open/Closed Principle).
 
-تمام مثال‌ها مستقل‌اند و در `src/extensibility/` قرار دارند. ماژول `ExtensibilityModule` آن‌ها را در اپلیکیشن اصلی جمع می‌کند. مسیر اولیه‌ی `GET /` همچنان برقرار است.
+چهارده مثال پایه و سه ماژول پیشرفته‌ی جدید (به‌اضافه‌ی ارتقای RBAC موجود) مستقل‌اند و در `src/extensibility/` قرار دارند. ماژول `ExtensibilityModule` آن‌ها را در اپلیکیشن اصلی جمع می‌کند. مسیر اولیه‌ی `GET /` همچنان برقرار است.
+
+## مسیر پیشرفته (Senior)
+
+علاوه بر مثال‌های پایه، چهار سناریوی معماری جدی‌تر هم پیاده شده‌اند:
+
+- Scoped Command Bus: کشف خودکار Handler، Type-safe Command/Result و ساخت Scope پویا
+- Saga Workflow: گراف وابستگی مراحل، بررسی Cycle در Startup و Compensation معکوس
+- Transactional Outbox: Idempotency، lease، Fencing Token، Retry مستقل و Dead status
+- RBAC پیشرفته: ارث‌بری Role، Deny Override، Tenant isolation، Resource policy و Optimistic concurrency
+
+شرح مسئله، قرارداد توسعه، Trade-offها و نمونه درخواست‌های این مسیر: [Advanced Extensibility](docs/advanced-extensibility.md).
 
 ## اجرا
 
